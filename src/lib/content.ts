@@ -1,5 +1,6 @@
 import { doctor, generalFaqs, practice, services } from "@/content/data";
-import type { Doctor, Faq, Practice, Service } from "@/content/types";
+import { guideCategories, guides } from "@/content/guides";
+import type { Doctor, Faq, Guide, GuideCategory, Practice, Service } from "@/content/types";
 
 /**
  * Single access point for site content. Pages only import from here, never from
@@ -25,6 +26,26 @@ export async function getService(slug: string): Promise<Service | undefined> {
 
 export async function getGeneralFaqs(): Promise<Faq[]> {
   return generalFaqs;
+}
+
+/** All guides, drafts included (drafts render with a banner and are noindexed). */
+export async function getGuides(): Promise<Guide[]> {
+  return guides;
+}
+
+/** Only medically reviewed guides: used for sitemap, RSS and llms.txt. */
+export async function getPublishedGuides(): Promise<Guide[]> {
+  return guides
+    .filter((g) => g.status === "reviewed")
+    .sort((a, b) => (b.publishedAt ?? "").localeCompare(a.publishedAt ?? ""));
+}
+
+export async function getGuide(slug: string): Promise<Guide | undefined> {
+  return guides.find((g) => g.slug === slug);
+}
+
+export async function getGuideCategories(): Promise<GuideCategory[]> {
+  return guideCategories;
 }
 
 export function siteUrl(): string {

@@ -48,14 +48,14 @@ export async function Header() {
             </span>
             <span className="leading-tight">
               <span className="block font-display text-lg font-extrabold text-ink">{doctorFullName(doctor)}</span>
-              <span className="block text-xs font-semibold uppercase tracking-wider text-muted">{doctor.role}</span>
+              <span className="block whitespace-nowrap text-xs font-semibold uppercase tracking-wider text-muted">{doctor.role}</span>
             </span>
           </Link>
           <NavLinks />
           <div className="flex items-center gap-3">
             <Link
               href="/contact#appointment"
-              className="hidden rounded-full bg-brand-600 px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-brand-700 sm:inline-flex"
+              className="hidden whitespace-nowrap rounded-full bg-brand-600 px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-brand-700 sm:inline-flex"
             >
               Book appointment
             </Link>

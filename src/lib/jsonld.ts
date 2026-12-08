@@ -1,4 +1,4 @@
-import type { Doctor, Faq, Practice, Service } from "@/content/types";
+import type { Doctor, Faq, Guide, Practice, Service } from "@/content/types";
 import { doctorFullName } from "./content";
 
 /**
@@ -128,5 +128,30 @@ export function medicalWebPageJsonLd(base: string, service: Service): Json {
     about: service.conditions.map((c) => ({ "@type": "MedicalCondition", name: c })),
     reviewedBy: { "@id": `${base}/#physician` },
     audience: { "@type": "MedicalAudience", audienceType: "Patient" },
+  };
+}
+
+/** Article + MedicalWebPage for a patient guide. `reviewedBy` only once the doctor has reviewed it. */
+export function guideJsonLd(base: string, guide: Guide, doctorName: string, categoryTitle: string): Json {
+  const url = `${base}/guides/${guide.slug}`;
+  const author = { "@type": "Physician", "@id": `${base}/#physician`, name: doctorName, url: `${base}/about` };
+  const reviewed = guide.status === "reviewed";
+  return {
+    "@context": "https://schema.org",
+    "@type": ["MedicalWebPage", "Article"],
+    "@id": url,
+    url,
+    headline: guide.title,
+    name: guide.title,
+    description: guide.description,
+    articleSection: categoryTitle,
+    inLanguage: "en-IN",
+    author,
+    publisher: { "@id": `${base}/#physician` },
+    mainEntityOfPage: url,
+    audience: { "@type": "MedicalAudience", audienceType: "Patient" },
+    ...(reviewed && guide.publishedAt ? { datePublished: guide.publishedAt } : {}),
+    ...(reviewed && guide.reviewedAt ? { dateModified: guide.reviewedAt, lastReviewed: guide.reviewedAt, reviewedBy: author } : {}),
+    image: `${base}/opengraph-image`,
   };
 }

@@ -4,7 +4,8 @@ import { notFound } from "next/navigation";
 import { CheckIcon, ServiceIcon } from "@/components/Icons";
 import { JsonLd } from "@/components/JsonLd";
 import { CtaBand, FaqList, PageHero } from "@/components/ui";
-import { getService, getServices, siteUrl } from "@/lib/content";
+import { GuideCard } from "@/components/GuideCard";
+import { getGuides, getService, getServices, siteUrl } from "@/lib/content";
 import { breadcrumbJsonLd, faqJsonLd, medicalWebPageJsonLd } from "@/lib/jsonld";
 
 export async function generateStaticParams() {
@@ -25,7 +26,7 @@ export async function generateMetadata({ params }: PageProps<"/services/[slug]">
 
 export default async function ServicePage({ params }: PageProps<"/services/[slug]">) {
   const { slug } = await params;
-  const [s, all] = await Promise.all([getService(slug), getServices()]);
+  const [s, all, guides] = await Promise.all([getService(slug), getServices(), getGuides()]);
   if (!s) notFound();
   const base = siteUrl();
 
@@ -109,6 +110,19 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
           </nav>
         </aside>
       </div>
+      {(() => {
+        const related = guides.filter((g) => g.relatedServices.includes(s.slug)).slice(0, 3);
+        return related.length ? (
+          <section aria-labelledby="related-guides" className="bg-surface py-16">
+            <div className="container-site">
+              <h2 id="related-guides" className="text-2xl font-extrabold text-ink">Patient guides</h2>
+              <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+                {related.map((g) => <GuideCard key={g.slug} guide={g} />)}
+              </div>
+            </div>
+          </section>
+        ) : null;
+      })()}
       <CtaBand />
     </>
   );

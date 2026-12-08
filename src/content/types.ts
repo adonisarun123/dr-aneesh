@@ -78,3 +78,30 @@ export type IconName =
   | "spine"
   | "shoulder"
   | "joint";
+
+/** Rich-text block, shaped so a CMS's portable/rich text maps onto it easily. */
+export type Block =
+  | { type: "h2"; text: string }
+  | { type: "p"; text: string }
+  | { type: "ul"; items: string[] }
+  | { type: "callout"; tone: "info" | "warning"; text: string };
+
+export type GuideCategory = { slug: string; title: string; description: string };
+
+export type Guide = {
+  slug: string;
+  title: string;
+  description: string;
+  category: string; // GuideCategory.slug
+  /**
+   * "draft": written for review, shown with a banner, noindex, and kept out of
+   * the sitemap, RSS and llms.txt. "reviewed": medically reviewed by the doctor and published.
+   */
+  status: "draft" | "reviewed";
+  publishedAt: string | null; // ISO date, set when reviewed
+  reviewedAt: string | null; // ISO date of medical review
+  readingMinutes: number;
+  relatedServices: string[]; // Service.slug
+  keyTakeaways: string[];
+  body: Block[];
+};

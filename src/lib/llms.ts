@@ -1,4 +1,4 @@
-import { doctorFullName, formatAddress, getDoctor, getGeneralFaqs, getPractice, getServices } from "./content";
+import { doctorFullName, formatAddress, getDoctor, getGeneralFaqs, getPractice, getPublishedGuides, getServices } from "./content";
 
 /**
  * llms.txt (https://llmstxt.org): a plain-Markdown summary of the site for AI
@@ -6,7 +6,7 @@ import { doctorFullName, formatAddress, getDoctor, getGeneralFaqs, getPractice, 
  * and like JSON-LD it leaves out details not yet confirmed.
  */
 export async function buildLlmsTxt(full: boolean): Promise<string> {
-  const [p, d, services, faqs] = await Promise.all([getPractice(), getDoctor(), getServices(), getGeneralFaqs()]);
+  const [p, d, services, faqs, guides] = await Promise.all([getPractice(), getDoctor(), getServices(), getGeneralFaqs(), getPublishedGuides()]);
   const base = p.siteUrl;
   const name = doctorFullName(d);
   const loc = p.locations[0];
@@ -31,11 +31,13 @@ export async function buildLlmsTxt(full: boolean): Promise<string> {
     "## Pages",
     `- [About ${name}](${base}/about): profile and background`,
     `- [Treatments](${base}/services): overview of orthopaedic treatments offered`,
+    `- [Patient guides](${base}/guides): plain-language guides on spine and joint conditions`,
     `- [FAQs](${base}/faq): common patient questions`,
     `- [Book an appointment](${base}/contact): request form, address and hours`,
     "",
     "## Treatments",
     ...services.map((s) => `- [${s.title}](${base}/services/${s.slug}): ${s.summary}`),
+    ...(guides.length ? ["", "## Patient guides", ...guides.map((g) => `- [${g.title}](${base}/guides/${g.slug}): ${g.description}`)] : []),
   ];
 
   if (full) {
