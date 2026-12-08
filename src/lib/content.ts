@@ -28,7 +28,13 @@ export async function getGeneralFaqs(): Promise<Faq[]> {
 }
 
 export function siteUrl(): string {
-  const url = process.env.NEXT_PUBLIC_SITE_URL || process.env.URL || practice.siteUrl;
+  // NEXT_PUBLIC_SITE_URL wins; otherwise use the host's production URL (Netlify: URL, Vercel: VERCEL_PROJECT_PRODUCTION_URL).
+  const vercel = process.env.VERCEL_PROJECT_PRODUCTION_URL;
+  const url =
+    process.env.NEXT_PUBLIC_SITE_URL ||
+    process.env.URL ||
+    (vercel ? `https://${vercel}` : "") ||
+    practice.siteUrl;
   return url.replace(/\/$/, "");
 }
 
