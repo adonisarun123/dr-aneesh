@@ -1,0 +1,45 @@
+import { doctor, generalFaqs, practice, services } from "@/content/data";
+import type { Doctor, Faq, Practice, Service } from "@/content/types";
+
+/**
+ * Single access point for site content. Pages only import from here, never from
+ * `src/content/*` directly, so a CMS can replace the local data later by changing
+ * just these functions (they are already async for that reason).
+ */
+
+export async function getPractice(): Promise<Practice> {
+  return { ...practice, siteUrl: siteUrl() };
+}
+
+export async function getDoctor(): Promise<Doctor> {
+  return doctor;
+}
+
+export async function getServices(): Promise<Service[]> {
+  return services;
+}
+
+export async function getService(slug: string): Promise<Service | undefined> {
+  return services.find((s) => s.slug === slug);
+}
+
+export async function getGeneralFaqs(): Promise<Faq[]> {
+  return generalFaqs;
+}
+
+export function siteUrl(): string {
+  const url = process.env.NEXT_PUBLIC_SITE_URL || process.env.URL || practice.siteUrl;
+  return url.replace(/\/$/, "");
+}
+
+export function doctorFullName(d: Doctor): string {
+  return `${d.honorific} ${d.name}`;
+}
+
+/** Text shown wherever a detail is not yet confirmed. */
+export const PLACEHOLDER = "To be confirmed";
+
+export function formatAddress(loc: Practice["locations"][number]): string | null {
+  const parts = [loc.name, loc.streetAddress, loc.locality, loc.region, loc.postalCode].filter(Boolean);
+  return parts.length ? parts.join(", ") : null;
+}
