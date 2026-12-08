@@ -18,10 +18,10 @@ export default async function AboutPage() {
   const name = doctorFullName(d);
 
   const facts: { label: string; value: string | null }[] = [
-    { label: "Specialty", value: "Orthopaedic surgery" },
+    { label: "Specialty", value: "Orthopaedics and spine surgery" },
     { label: "Qualifications", value: d.qualifications?.map((q) => [q.title, q.institution].filter(Boolean).join(", ")).join("; ") ?? null },
     { label: "Medical registration", value: d.registration },
-    { label: "Experience", value: d.yearsOfExperience ? `${d.yearsOfExperience}+ years` : null },
+    { label: "Experience", value: d.yearsOfExperience },
     { label: "Hospital affiliations", value: d.hospitalAffiliations?.join(", ") ?? null },
     { label: "Professional memberships", value: d.memberships?.join(", ") ?? null },
     { label: "Languages", value: d.languages?.join(", ") ?? null },
@@ -38,7 +38,7 @@ export default async function AboutPage() {
       <section className="container-site grid gap-12 py-16 md:py-24 lg:grid-cols-[0.8fr_1.2fr]">
         <div className="lg:sticky lg:top-28 lg:self-start">
           {d.photo ? (
-            <Image src={d.photo.src} alt={d.photo.alt} width={d.photo.width} height={d.photo.height} className="aspect-[4/5] w-full rounded-2xl object-cover" />
+            <Image src={d.photo.src} alt={d.photo.alt} width={d.photo.width} height={d.photo.height} sizes="(min-width: 1024px) 30vw, 90vw" className="aspect-[4/5] w-full rounded-2xl bg-surface object-cover object-top" />
           ) : (
             <PortraitPlaceholder className="aspect-[4/5] w-full" />
           )}

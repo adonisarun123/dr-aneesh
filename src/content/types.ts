@@ -46,7 +46,7 @@ export type Doctor = {
   photo: { src: string; alt: string; width: number; height: number } | null;
   qualifications: Qualification[] | null;
   registration: string | null;
-  yearsOfExperience: number | null;
+  yearsOfExperience: string | null;
   memberships: string[] | null;
   languages: string[] | null;
   hospitalAffiliations: string[] | null;

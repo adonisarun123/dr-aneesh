@@ -4,7 +4,7 @@ import { doctorFullName, getDoctor } from "@/lib/content";
 export default async function manifest(): Promise<MetadataRoute.Manifest> {
   const name = doctorFullName(await getDoctor());
   return {
-    name: `${name} – Orthopaedic Surgeon`,
+    name: `${name} – Orthopaedic & Spine Surgeon`,
     short_name: name,
     start_url: "/",
     display: "standalone",

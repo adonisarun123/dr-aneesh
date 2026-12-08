@@ -97,7 +97,7 @@ export function CtaBand() {
         <div aria-hidden className="absolute -right-16 -top-16 h-64 w-64 rounded-full bg-accent-400/30 blur-2xl" />
         <div className="relative flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
           <div className="max-w-xl">
-            <h2 className="text-3xl font-extrabold">Joint pain or an injury holding you back?</h2>
+            <h2 className="text-3xl font-extrabold">Back pain, joint pain or an injury holding you back?</h2>
             <p className="mt-3 text-white/85">Request a consultation and the clinic will call you back to confirm a time.</p>
           </div>
           <Link

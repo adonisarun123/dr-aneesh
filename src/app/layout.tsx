@@ -12,10 +12,10 @@ const heading = Plus_Jakarta_Sans({ subsets: ["latin"], variable: "--font-headin
 
 export async function generateMetadata(): Promise<Metadata> {
   const name = doctorFullName(await getDoctor());
-  const description = `${name} is an orthopaedic surgeon treating knee and hip arthritis, sports injuries, fractures, and shoulder problems. Request an appointment online.`;
+  const description = `${name} is an orthopaedic and spine surgeon in Bengaluru (Medfine Hospital, Old Madiwala; Makam Multispecialty Clinic, HSR Layout) treating back and neck pain, disc problems, joint arthritis and fractures. Request an appointment online.`;
   return {
   metadataBase: new URL(siteUrl()),
-  title: { default: `${name} | Orthopaedic Surgeon`, template: `%s | ${name}` },
+  title: { default: `${name} | Orthopaedic & Spine Surgeon in Bengaluru`, template: `%s | ${name}` },
   description,
   applicationName: name,
   authors: [{ name }],
@@ -23,11 +23,11 @@ export async function generateMetadata(): Promise<Metadata> {
     type: "website",
     locale: "en_IN",
     siteName: name,
-    title: `${name} | Orthopaedic Surgeon`,
+    title: `${name} | Orthopaedic & Spine Surgeon in Bengaluru`,
     description,
     url: "/",
   },
-  twitter: { card: "summary_large_image", title: `${name} | Orthopaedic Surgeon`, description },
+  twitter: { card: "summary_large_image", title: `${name} | Orthopaedic & Spine Surgeon in Bengaluru`, description },
   robots: { index: true, follow: true, googleBot: { "max-image-preview": "large", "max-snippet": -1 } },
   formatDetection: { telephone: true, address: true, email: true },
   };

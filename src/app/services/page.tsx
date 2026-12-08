@@ -3,9 +3,9 @@ import { CtaBand, PageHero, ServiceCard } from "@/components/ui";
 import { getServices } from "@/lib/content";
 
 export const metadata: Metadata = {
-  title: "Orthopaedic Treatments",
+  title: "Spine & Orthopaedic Treatments",
   description:
-    "Orthopaedic treatments including knee and hip replacement, arthroscopy, sports injury care, fracture treatment, and shoulder and elbow care.",
+    "Spine surgery, knee and hip replacement, fracture and trauma care, and osteoarthritis treatment by Dr Aneesh M K, orthopaedic and spine surgeon in Bengaluru.",
   alternates: { canonical: "/services" },
 };
 

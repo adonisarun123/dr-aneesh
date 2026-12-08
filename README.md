@@ -29,7 +29,7 @@ npm run dev
 Any `null` field in `src/content/data.ts` is a detail not yet confirmed by the practice
 (address, phone, hours, qualifications, registration, photo…). The site shows
 "To be confirmed" for these and **leaves them out of JSON-LD and llms.txt**.
-Fill them in with real, verified data only. Also review the draft treatment list
+Details come from his Practo and St. John's profiles (sources listed in `src/content/data.ts`). Fill the rest in with real, verified data only. Also review the treatment list
 and the draft privacy policy before launch.
 
 Photos: put files in `public/images/` and set `doctor.photo` (`src`, `alt`, `width`, `height`).

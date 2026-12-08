@@ -39,10 +39,10 @@ export default async function Home() {
               <span className="h-2 w-2 rounded-full bg-accent-500" aria-hidden /> {doctor.role}
             </p>
             <h1 className="mt-6 text-4xl font-extrabold leading-[1.08] text-ink sm:text-5xl lg:text-6xl">
-              Expert care for your <span className="text-brand-600">bones, joints</span> and <span className="text-accent-600">mobility</span>
+              Expert care for your <span className="text-brand-600">spine, joints</span> and <span className="text-accent-600">mobility</span>
             </h1>
             <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted">
-              {name} diagnoses and treats knee and hip arthritis, sports injuries, fractures, and shoulder problems, with a clear plan and surgery only when it is the right option.
+              {name} is an orthopaedic and spine surgeon in Bengaluru treating back and neck problems, joint arthritis and complex fractures, with a clear plan and surgery only when it is the right option.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Link href="/contact#appointment" className="inline-flex items-center gap-2 rounded-full bg-brand-600 px-7 py-3.5 font-semibold text-white shadow-sm transition hover:bg-brand-700">
@@ -61,7 +61,7 @@ export default async function Home() {
           <div className="relative mx-auto w-full max-w-md">
             <div aria-hidden className="absolute -inset-4 rotate-3 rounded-[2rem] bg-gradient-to-br from-brand-500 to-accent-500 opacity-90" />
             {doctor.photo ? (
-              <Image src={doctor.photo.src} alt={doctor.photo.alt} width={doctor.photo.width} height={doctor.photo.height} priority className="relative aspect-[4/5] w-full rounded-2xl object-cover" />
+              <Image src={doctor.photo.src} alt={doctor.photo.alt} width={doctor.photo.width} height={doctor.photo.height} priority sizes="(min-width: 1024px) 28rem, 90vw" className="relative aspect-[4/5] w-full rounded-2xl bg-surface object-cover object-top" />
             ) : (
               <PortraitPlaceholder className="relative aspect-[4/5] w-full" />
             )}
@@ -121,7 +121,7 @@ export default async function Home() {
             </div>
             <div className="rounded-xl bg-surface p-4">
               <dt className="text-sm font-semibold text-muted">Experience</dt>
-              <dd className="mt-1 font-semibold text-ink"><Tbc value={doctor.yearsOfExperience ? `${doctor.yearsOfExperience}+ years` : null} /></dd>
+              <dd className="mt-1 font-semibold text-ink"><Tbc value={doctor.yearsOfExperience} /></dd>
             </div>
           </dl>
           <Link href="/about" className="mt-8 inline-flex items-center gap-2 font-semibold text-brand-600 hover:underline">Read full profile →</Link>
@@ -143,7 +143,7 @@ export default async function Home() {
       <section className="bg-surface py-20 md:py-28" aria-labelledby="services-heading">
         <div className="container-site">
           <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
-            <SectionHeading id="services-heading" eyebrow="Treatments" title="Orthopaedic care for every stage" intro="From a recent injury to long-standing joint pain, care is matched to your condition and your goals." />
+            <SectionHeading id="services-heading" eyebrow="Treatments" title="Spine and orthopaedic care" intro="From back pain and disc problems to joint arthritis and fractures, care is matched to your condition and your goals." />
             <Link href="/services" className="shrink-0 font-semibold text-brand-600 hover:underline">All treatments →</Link>
           </div>
           <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
