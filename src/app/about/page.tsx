@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import Link from "next/link";
+import { InlineCta } from "@/components/Cta";
 import { Tbc } from "@/components/Tbc";
 import { CtaBand, PageHero, PortraitPlaceholder } from "@/components/ui";
 import { doctorFullName, getDoctor } from "@/lib/content";
@@ -65,9 +67,19 @@ export default async function AboutPage() {
               <li key={f} className="rounded-xl bg-surface px-5 py-4 font-semibold text-ink">{f}</li>
             ))}
           </ul>
+
+          <div className="mt-12">
+            <InlineCta
+              title={`Consult ${name}`}
+              text={`${name} consults at ${d.hospitalAffiliations?.slice(0, 2).join(" and ") ?? "clinics in Bengaluru"}. Request a consultation and the clinic will call you to confirm a time.`}
+              bookLabel={`Book with ${name}`}
+            >
+              <Link href="/contact" className="font-semibold text-brand-600 hover:underline">See clinic locations and directions →</Link>
+            </InlineCta>
+          </div>
         </div>
       </section>
-      <CtaBand />
+      <CtaBand title={`Ready to discuss your spine or joint problem with ${name}?`} />
     </>
   );
 }

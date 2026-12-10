@@ -2,7 +2,9 @@ import type { Metadata, Viewport } from "next";
 import { Figtree, Plus_Jakarta_Sans } from "next/font/google";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
+import { telHref, whatsappHref } from "@/components/Cta";
 import { JsonLd } from "@/components/JsonLd";
+import { MobileCtaBar } from "@/components/MobileCtaBar";
 import { doctorFullName, getDoctor, getPractice, getServices, siteUrl } from "@/lib/content";
 import { physicianJsonLd } from "@/lib/jsonld";
 import "./globals.css";
@@ -54,6 +56,10 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
         <Header />
         <main id="main" className="flex-1">{children}</main>
         <Footer />
+        <MobileCtaBar
+          telHref={practice.phone ? telHref(practice.phone) : null}
+          whatsappHref={practice.whatsapp ? whatsappHref(practice.whatsapp, "Hello, I would like to book a consultation with Dr Aneesh M K.") : null}
+        />
       </body>
     </html>
   );

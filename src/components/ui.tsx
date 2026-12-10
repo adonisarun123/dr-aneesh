@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { Faq, Service } from "@/content/types";
+import { ContactButtons } from "./Cta";
 import { ArrowIcon, PlusIcon, ServiceIcon } from "./Icons";
 
 export function SectionHeading({
@@ -90,22 +91,29 @@ export function FaqList({ faqs }: { faqs: Faq[] }) {
   );
 }
 
-export function CtaBand() {
+export function CtaBand({
+  title = "Back pain, joint pain or an injury holding you back?",
+  text = "Request a consultation and the clinic will call you back to confirm a time.",
+  service,
+  bookLabel,
+}: {
+  title?: string;
+  text?: string;
+  service?: string | null;
+  bookLabel?: string;
+} = {}) {
   return (
     <section className="container-site py-16">
       <div className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-brand-600 to-brand-900 px-8 py-12 text-white md:px-14">
         <div aria-hidden className="absolute -right-16 -top-16 h-64 w-64 rounded-full bg-accent-400/30 blur-2xl" />
         <div className="relative flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
           <div className="max-w-xl">
-            <h2 className="text-3xl font-extrabold">Back pain, joint pain or an injury holding you back?</h2>
-            <p className="mt-3 text-white/85">Request a consultation and the clinic will call you back to confirm a time.</p>
+            <h2 className="text-3xl font-extrabold">{title}</h2>
+            <p className="mt-3 text-white/85">{text}</p>
           </div>
-          <Link
-            href="/contact#appointment"
-            className="inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-white px-7 py-3.5 font-semibold text-brand-700 transition hover:bg-brand-50"
-          >
-            Request an appointment <ArrowIcon width={18} height={18} />
-          </Link>
+          <div className="shrink-0">
+            <ContactButtons service={service} bookLabel={bookLabel} tone="dark" />
+          </div>
         </div>
       </div>
     </section>
