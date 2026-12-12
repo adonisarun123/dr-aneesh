@@ -36,6 +36,9 @@ export async function generateMetadata(): Promise<Metadata> {
   twitter: { card: "summary_large_image", title: `${name} | Orthopaedic & Spine Surgeon in Bengaluru`, description },
   robots: { index: true, follow: true, googleBot: { "max-image-preview": "large", "max-snippet": -1 } },
   formatDetection: { telephone: true, address: true, email: true },
+  // Google Search Console ownership check for https://www.draneeshortho.com/ (URL-prefix property).
+  // Keep this tag: removing it un-verifies the property.
+  verification: { google: "-Vzr0N9VONERngLwdBeZMuZRJOyXHMFYramtebnmUpI" },
   };
 }
 
