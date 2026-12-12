@@ -8,6 +8,10 @@ import { physicianJsonLd } from "@/lib/jsonld";
 import "./globals.css";
 
 const body = Figtree({ subsets: ["latin"], variable: "--font-body", display: "swap" });
+// Google Tag Manager container. The snippet below is Google's current single-snippet
+// install (support.google.com/tagmanager/answer/14847097), placed as high in <head> as possible.
+const GTM_ID = "GTM-PX9PD7C6";
+
 const heading = Plus_Jakarta_Sans({ subsets: ["latin"], variable: "--font-heading", display: "swap", weight: ["600", "700", "800"] });
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -43,6 +47,14 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
   const [practice, doctor, services] = await Promise.all([getPractice(), getDoctor(), getServices()]);
   return (
     <html lang="en-IN" className={`${body.variable} ${heading.variable} h-full antialiased`}>
+      <head>
+        <script async src={`https://www.googletagmanager.com/gtm.js?id=${GTM_ID}`} />
+        <script
+          dangerouslySetInnerHTML={{
+            __html: "window.dataLayer = window.dataLayer || [];function gtag(){dataLayer.push(arguments);}gtag('js', new Date());",
+          }}
+        />
+      </head>
       <body className="flex min-h-full flex-col">
         <a
           href="#main"
