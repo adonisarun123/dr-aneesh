@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { InlineCta } from "@/components/Cta";
 import { CtaBand, PageHero, ServiceCard } from "@/components/ui";
 import { getServices } from "@/lib/content";
 
@@ -23,8 +24,15 @@ export default async function ServicesPage() {
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {services.map((s) => <ServiceCard key={s.slug} service={s} />)}
         </div>
+        <div className="mt-12">
+          <InlineCta
+            title="Not sure which treatment fits your problem?"
+            text="You do not need a diagnosis to book. Describe your symptoms in the form and the clinic will arrange an assessment."
+            bookLabel="Book an assessment"
+          />
+        </div>
       </section>
-      <CtaBand />
+      <CtaBand title="Get a clear diagnosis and a treatment plan" text="Request a consultation to find out which treatment, if any, is right for you. The clinic will call you back to confirm a time." />
     </>
   );
 }

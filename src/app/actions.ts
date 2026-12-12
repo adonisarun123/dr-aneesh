@@ -1,6 +1,7 @@
 "use server";
 
 import { headers } from "next/headers";
+import { redirect } from "next/navigation";
 import { z } from "zod";
 import { db } from "@/lib/db";
 
@@ -35,7 +36,7 @@ export async function requestAppointment(
   formData: FormData,
 ): Promise<AppointmentState> {
   // Honeypot: bots fill hidden fields. Pretend success so they learn nothing.
-  if (formData.get("company")) return { status: "success" };
+  if (formData.get("company")) redirect("/thank-you");
 
   const parsed = schema.safeParse({
     fullName: formData.get("fullName") ?? "",
@@ -82,10 +83,8 @@ export async function requestAppointment(
     return { status: "error", message: "Something went wrong. Please try again or call the clinic.", values: echo(formData) };
   }
 
-  return {
-    status: "success",
-    message: "Thank you. Your request has been received and the clinic will contact you to confirm a time.",
-  };
+  // Success: send the patient to the thank-you page. redirect() throws, so it must stay outside the try/catch above.
+  redirect(d.service ? `/thank-you?service=${encodeURIComponent(d.service)}` : "/thank-you");
 }
 
 function echo(formData: FormData): Record<string, string> {

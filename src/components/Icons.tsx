@@ -18,6 +18,9 @@ const base = (p: P) => ({
 export const PhoneIcon = (p: P) => (
   <svg {...base(p)}><path d="M5 4h3l2 5-2.5 1.5a11 11 0 0 0 6 6L15 14l5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2" /></svg>
 );
+export const ChatIcon = (p: P) => (
+  <svg {...base(p)}><path d="M4 20l1.4-4.2A8 8 0 1 1 8.6 19L4 20Z" /><path d="M9 10h6M9 13h4" /></svg>
+);
 export const MailIcon = (p: P) => (
   <svg {...base(p)}><rect x="3" y="5" width="18" height="14" rx="2" /><path d="m3 7 9 6 9-6" /></svg>
 );

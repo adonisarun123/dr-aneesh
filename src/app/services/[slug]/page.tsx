@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { InlineCta } from "@/components/Cta";
 import { CheckIcon, ServiceIcon } from "@/components/Icons";
 import { JsonLd } from "@/components/JsonLd";
 import { CtaBand, FaqList, PageHero } from "@/components/ui";
 import { GuideCard } from "@/components/GuideCard";
-import { getGuides, getService, getServices, siteUrl } from "@/lib/content";
+import { doctorFullName, getDoctor, getGuides, getService, getServices, siteUrl } from "@/lib/content";
 import { breadcrumbJsonLd, faqJsonLd, medicalWebPageJsonLd } from "@/lib/jsonld";
 
 export async function generateStaticParams() {
@@ -26,8 +27,10 @@ export async function generateMetadata({ params }: PageProps<"/services/[slug]">
 
 export default async function ServicePage({ params }: PageProps<"/services/[slug]">) {
   const { slug } = await params;
-  const [s, all, guides] = await Promise.all([getService(slug), getServices(), getGuides()]);
+  const [s, all, guides, doctor] = await Promise.all([getService(slug), getServices(), getGuides(), getDoctor()]);
   if (!s) notFound();
+  const name = doctorFullName(doctor);
+  const wa = `Hello, I would like to book a consultation with ${name} about ${s.title.toLowerCase()}.`;
   const base = siteUrl();
 
   return (
@@ -61,6 +64,15 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
                 </li>
               ))}
             </ul>
+            <div className="mt-8">
+              <InlineCta
+                title="Living with one of these conditions?"
+                text={`Get it assessed by ${name}. Your request will be marked for ${s.title.toLowerCase()}, so the clinic knows what you need.`}
+                service={s.slug}
+                bookLabel="Book an assessment"
+                whatsappText={wa}
+              />
+            </div>
           </section>
 
           <section aria-labelledby="expect" className="mt-14">
@@ -74,6 +86,13 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
                 </li>
               ))}
             </ol>
+            <p className="mt-8 text-muted">
+              The first step is always a consultation.{" "}
+              <Link href={`/contact?service=${s.slug}#appointment`} className="font-semibold text-brand-600 underline">
+                Request yours now
+              </Link>{" "}
+              and the clinic will call you to confirm a time.
+            </p>
           </section>
 
           {s.faqs.length > 0 && (
@@ -89,13 +108,14 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
         </article>
 
         <aside className="space-y-6 lg:sticky lg:top-28 lg:self-start">
-          <div className="rounded-2xl bg-brand-900 p-7 text-white">
-            <h2 className="text-xl font-bold">Discuss your options</h2>
-            <p className="mt-2 text-sm text-white/80">Request a consultation and the clinic will call you back.</p>
-            <Link href="/contact#appointment" className="mt-5 inline-flex w-full justify-center rounded-full bg-white px-5 py-3 font-semibold text-brand-700 hover:bg-brand-50">
-              Request appointment
-            </Link>
-          </div>
+          <InlineCta
+            variant="dark"
+            title="Discuss your options"
+            text={`Request a consultation about ${s.title.toLowerCase()} and the clinic will call you back.`}
+            service={s.slug}
+            bookLabel="Request appointment"
+            whatsappText={wa}
+          />
           <nav aria-label="Other treatments" className="rounded-2xl border border-line p-6">
             <h2 className="font-bold text-ink">Other treatments</h2>
             <ul className="mt-3 space-y-1">
@@ -123,7 +143,12 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
           </section>
         ) : null;
       })()}
-      <CtaBand />
+      <CtaBand
+        title={`Talk to ${name} about ${s.title.toLowerCase()}`}
+        text="Get a proper examination, a clear diagnosis and an honest view of your options, including non-surgical care."
+        service={s.slug}
+        bookLabel="Book a consultation"
+      />
     </>
   );
 }

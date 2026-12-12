@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { GuideCard } from "@/components/GuideCard";
+import { InlineCta } from "@/components/Cta";
 import { CtaBand, PageHero } from "@/components/ui";
 import { getGuideCategories, getGuides } from "@/lib/content";
 
@@ -43,8 +44,16 @@ export default async function GuidesPage() {
             </section>
           ))}
         </div>
+
+        <div className="mt-16">
+          <InlineCta
+            title="Did not find your condition here?"
+            text="Guides cover common problems only. For advice about your own symptoms, request a consultation and the clinic will call you back."
+            bookLabel="Request a consultation"
+          />
+        </div>
       </div>
-      <CtaBand />
+      <CtaBand title="Reading is a start. A consultation gives you answers." text="Get an examination and a clear plan for your back, neck or joint problem." />
     </>
   );
 }

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { PageHero } from "@/components/ui";
+import { CtaBand, PageHero } from "@/components/ui";
 
 export const metadata: Metadata = {
   title: "Medical Disclaimer",
@@ -17,6 +17,7 @@ export default function DisclaimerPage() {
         <p>Do not delay seeking medical care because of something you read on this website. In an emergency, go to the nearest emergency department or call 112.</p>
         <p>Submitting a form on this website does not create a doctor–patient relationship and is not a confirmed appointment.</p>
       </div>
+      <CtaBand title="Want advice that is specific to you?" text="Request a consultation and the clinic will call you back to confirm a time." />
     </>
   );
 }

@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Blocks, slugify } from "@/components/Blocks";
+import { InlineCta } from "@/components/Cta";
 import { GuideCard } from "@/components/GuideCard";
 import { AlertIcon, CheckIcon, ClockIcon, ServiceIcon } from "@/components/Icons";
 import { JsonLd } from "@/components/JsonLd";
@@ -50,6 +51,12 @@ export default async function GuidePage({ params }: PageProps<"/guides/[slug]">)
   const related = services.filter((s) => g.relatedServices.includes(s.slug));
   const more = all.filter((o) => o.slug !== g.slug && (o.category === g.category || o.relatedServices.some((r) => g.relatedServices.includes(r)))).slice(0, 3);
   const toc = g.body.filter((b) => b.type === "h2");
+  // Place a call to action before a heading roughly halfway through the article.
+  const h2Indexes = g.body.flatMap((b, i) => (b.type === "h2" ? [i] : []));
+  const split = h2Indexes.find((i) => i >= g.body.length / 2) ?? -1;
+  const [firstHalf, secondHalf] = split > 0 ? [g.body.slice(0, split), g.body.slice(split)] : [g.body, []];
+  const primary = related[0];
+  const wa = `Hello, I read "${g.title}" on your website and would like to book a consultation.`;
 
   return (
     <>
@@ -98,7 +105,38 @@ export default async function GuidePage({ params }: PageProps<"/guides/[slug]">)
           </section>
 
           <div className="mt-6">
-            <Blocks blocks={g.body} />
+            <Blocks blocks={firstHalf} />
+          </div>
+
+          {secondHalf.length > 0 && (
+            <>
+              <div className="my-10">
+                <InlineCta
+                  title="Recognise these symptoms?"
+                  text={`Every case is different. ${name} can examine you and explain what is causing your symptoms and what will help.`}
+                  service={primary?.slug}
+                  bookLabel="Book a consultation"
+                  whatsappText={wa}
+                />
+              </div>
+              <Blocks blocks={secondHalf} />
+            </>
+          )}
+
+          <div className="mt-12">
+            <InlineCta
+              title="Get advice for your situation"
+              text={primary ? `Request a consultation about ${primary.title.toLowerCase()} and the clinic will call you back to confirm a time.` : "Request a consultation and the clinic will call you back to confirm a time."}
+              service={primary?.slug}
+              bookLabel="Request an appointment"
+              whatsappText={wa}
+            >
+              {primary && (
+                <Link href={`/services/${primary.slug}`} className="font-semibold text-brand-600 hover:underline">
+                  Learn about {primary.title.toLowerCase()} →
+                </Link>
+              )}
+            </InlineCta>
           </div>
 
           <p className="mt-12 rounded-xl border border-line bg-surface p-5 text-sm text-muted">
@@ -131,11 +169,14 @@ export default async function GuidePage({ params }: PageProps<"/guides/[slug]">)
               </ul>
             </nav>
           )}
-          <div className="rounded-2xl bg-brand-900 p-7 text-white">
-            <h2 className="text-xl font-bold">Need advice for your situation?</h2>
-            <p className="mt-2 text-sm text-white/80">Request a consultation and the clinic will call you back.</p>
-            <Link href="/contact#appointment" className="mt-5 inline-flex w-full justify-center rounded-full bg-white px-5 py-3 font-semibold text-brand-700 hover:bg-brand-50">Request appointment</Link>
-          </div>
+          <InlineCta
+            variant="dark"
+            title="Need advice for your situation?"
+            text="Request a consultation and the clinic will call you back."
+            service={primary?.slug}
+            bookLabel="Request appointment"
+            whatsappText={wa}
+          />
         </aside>
       </div>
 
@@ -149,7 +190,11 @@ export default async function GuidePage({ params }: PageProps<"/guides/[slug]">)
           </div>
         </section>
       )}
-      <CtaBand />
+      <CtaBand
+        title={`Still have questions? Ask ${name} in person`}
+        text="A consultation is the best way to understand your own condition and options."
+        service={primary?.slug}
+      />
     </>
   );
 }

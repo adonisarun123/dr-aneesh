@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useSearchParams } from "next/navigation";
 import { useActionState, useEffect, useRef } from "react";
 import { requestAppointment, type AppointmentState } from "@/app/actions";
 import { CheckIcon } from "./Icons";
@@ -11,7 +11,16 @@ const initial: AppointmentState = { status: "idle" };
 const inputCls =
   "mt-1.5 block w-full rounded-xl border border-line bg-white px-4 py-3 text-base text-ink placeholder:text-muted/70 focus:border-brand-500 focus:outline-none focus:ring-4 focus:ring-brand-100 aria-[invalid=true]:border-red-500";
 
-export function AppointmentForm({ services }: { services: { slug: string; title: string }[] }) {
+type ServiceOption = { slug: string; title: string };
+
+/** Reads `?service=<slug>` (set by treatment-page CTAs) to pre-select the reason for visit. Wrap in <Suspense>. */
+export function AppointmentFormWithPrefill({ services }: { services: ServiceOption[] }) {
+  const requested = useSearchParams().get("service");
+  const defaultService = services.some((s) => s.slug === requested) ? requested : null;
+  return <AppointmentForm services={services} defaultService={defaultService} />;
+}
+
+export function AppointmentForm({ services, defaultService }: { services: ServiceOption[]; defaultService?: string | null }) {
   const [state, action, pending] = useActionState(requestAppointment, initial);
   const pathname = usePathname();
   const statusRef = useRef<HTMLDivElement>(null);
@@ -83,7 +92,7 @@ export function AppointmentForm({ services }: { services: { slug: string; title:
       </div>
       <div className="sm:col-span-2">
         <label htmlFor="f-service" className="text-sm font-semibold text-ink">Reason for visit</label>
-        <select {...field("service")} className={inputCls} defaultValue={v.service ?? ""}>
+        <select {...field("service")} className={inputCls} defaultValue={v.service ?? defaultService ?? ""}>
           <option value="">Not sure / general consultation</option>
           {services.map((s) => (
             <option key={s.slug} value={s.slug}>{s.title}</option>

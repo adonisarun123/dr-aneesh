@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { CalendarIcon, CheckIcon, ClockIcon, PhoneIcon, ShieldIcon, StethoscopeIcon, UsersIcon } from "@/components/Icons";
+import { InlineCta } from "@/components/Cta";
 import { Tbc } from "@/components/Tbc";
 import { CtaBand, FaqList, PortraitPlaceholder, SectionHeading, ServiceCard } from "@/components/ui";
 import { doctorFullName, getDoctor, getGeneralFaqs, getPractice, getServices } from "@/lib/content";
@@ -124,7 +125,12 @@ export default async function Home() {
               <dd className="mt-1 font-semibold text-ink"><Tbc value={doctor.yearsOfExperience} /></dd>
             </div>
           </dl>
-          <Link href="/about" className="mt-8 inline-flex items-center gap-2 font-semibold text-brand-600 hover:underline">Read full profile →</Link>
+          <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
+            <Link href="/contact#appointment" className="inline-flex items-center gap-2 rounded-full bg-brand-600 px-6 py-3 font-semibold text-white shadow-sm transition hover:bg-brand-700">
+              <CalendarIcon width={20} height={20} /> Consult {name}
+            </Link>
+            <Link href="/about" className="inline-flex items-center gap-2 font-semibold text-brand-600 hover:underline">Read full profile →</Link>
+          </div>
         </div>
         <div className="order-1 grid gap-4 lg:order-2">
           {approach.map(({ icon: Icon, title, text }) => (
@@ -149,6 +155,13 @@ export default async function Home() {
           <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {services.map((s) => <ServiceCard key={s.slug} service={s} />)}
           </div>
+          <div className="mt-10">
+            <InlineCta
+              title="Not sure which treatment you need?"
+              text="Many patients start with a general consultation. Tell us your symptoms and the clinic will arrange an assessment with the right next step."
+              bookLabel="Book a general consultation"
+            />
+          </div>
         </div>
       </section>
 
@@ -164,6 +177,12 @@ export default async function Home() {
             </li>
           ))}
         </ol>
+        <div className="mt-10 flex flex-col items-center gap-3 text-center">
+          <Link href="/contact#appointment" className="inline-flex items-center gap-2 rounded-full bg-brand-600 px-7 py-3.5 font-semibold text-white shadow-sm transition hover:bg-brand-700">
+            <CalendarIcon width={20} height={20} /> Start with step 1: request a visit
+          </Link>
+          <p className="text-sm text-muted">It takes about a minute. The clinic calls you back to confirm.</p>
+        </div>
       </section>
 
       {/* FAQ */}
@@ -172,6 +191,13 @@ export default async function Home() {
           <div>
             <SectionHeading id="faq-heading" eyebrow="FAQs" title="Common questions" intro="General information to help you prepare. Your own situation is best discussed in a consultation." />
             <Link href="/faq" className="mt-6 inline-block font-semibold text-brand-600 hover:underline">See all FAQs →</Link>
+            <div className="mt-8 rounded-2xl border border-line bg-white p-6">
+              <p className="font-bold text-ink">Have a question about your own symptoms?</p>
+              <p className="mt-1 text-sm text-muted">The best answers come from an examination.</p>
+              <Link href="/contact#appointment" className="mt-4 inline-flex items-center gap-2 rounded-full bg-brand-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-brand-700">
+                <CalendarIcon width={18} height={18} /> Ask in a consultation
+              </Link>
+            </div>
           </div>
           <FaqList faqs={faqs.slice(0, 4)} />
         </div>
